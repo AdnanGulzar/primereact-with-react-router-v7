@@ -7,21 +7,18 @@ import {
   ScrollRestoration,
 } from "react-router";
 
+import 'primeicons/primeicons.css';
+
+import { PrimeReactProvider, PrimeReactContext } from 'primereact/api';
+
 import type { Route } from "./+types/root";
+import MenuBar from "./components/Menu";
 import "./app.css";
 
-export const links: Route.LinksFunction = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
-  },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
-  },
-];
+
+
+// import "primereact/resources/themes/lara-light-cyan/theme.css";
+
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -42,7 +39,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+  <PrimeReactProvider >
+    <MenuBar/>
+    <Outlet />
+    </PrimeReactProvider>)
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
